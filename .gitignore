@@ -1,0 +1,57 @@
+
+# ==============================
+# .NET / C#
+# ==============================
+
+# Diretórios de compilação
+[Bb]in/
+[Oo]bj/
+
+# Arquivos gerados pelo Visual Studio
+.vs/
+*.user
+*.suo
+*.cache
+
+# Arquivos de publicação
+publish/
+artifacts/
+
+# ==============================
+# NuGet
+# ==============================
+
+*.nupkg
+*.snupkg
+.nuget/
+
+# ==============================
+# VS Code
+# ==============================
+
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# ==============================
+# macOS
+# ==============================
+
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ==============================
+# Logs
+# ==============================
+
+*.log
+
+
+# ==============================
+# Arquivos temporários
+# ==============================
+
+*.tmp
+*.temp
