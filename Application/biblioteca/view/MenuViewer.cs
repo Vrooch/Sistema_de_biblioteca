@@ -1,4 +1,5 @@
 using biblioteca.data;
+using biblioteca.ui;
 
 namespace biblioteca.view
 {
@@ -6,27 +7,34 @@ namespace biblioteca.view
     {
         public void MostrarMenu ()
         {
-            Console.WriteLine("Menu Inicial");
-            Console.WriteLine(new string(Settings.borderChar, Settings.messageSize));
-            foreach (string option in OpcoesMenu())
+            int opcao = 0;
+            while (true)
             {
-                Console.WriteLine(option);
+                try{
+                opcao = ConsoleUI.ShowMenu(OpcoesDeMenu(), "Menu inicial");
+
+                break;
+                }
+                catch (ArgumentNullException ex)
+                {
+                    // definir um metodo UI para excecoes
+                }
+                // Adicionar os demais catch
+
             }
-            Console.WriteLine("\n");
-            Console.Write("Escolha uma opção: ");
-            string input = Console.ReadLine();
+
 
             // Implementar switch case para lidar com as opcoes do menu
         }
-        public List<string> OpcoesMenu()
+        public List<string> OpcoesDeMenu()
         {
             return new List<string>
             {
-                "1. Gerenciar Livros",
-                "2. Gerenciar Leitores",
-                "3. Gerenciar Empréstimos",
-                "4. Dados",
-                "5. Sair"
+                "[1] Gerenciar Livros",
+                "[2] Gerenciar Leitores",
+                "[3] Gerenciar Empréstimos",
+                "[4] Dados",
+                "[5] Sair"
             };
         }
     }
