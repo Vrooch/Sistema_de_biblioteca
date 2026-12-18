@@ -38,7 +38,6 @@ namespace biblioteca.ui
             Console.ResetColor();
             Thread.Sleep(ConsoleUI._sleepTime);
 
-            Console.WriteLine("a");
         }
     }
 }

@@ -1,6 +1,7 @@
-﻿using biblioteca.data;
+﻿using biblioteca.controller;
+using biblioteca.data;
 using biblioteca.view;
 
 
-menuViewer menu = new menuViewer();
-menu.MostrarMenu();
+MenuController menu = new MenuController();
+menu.IniciarMenu();
