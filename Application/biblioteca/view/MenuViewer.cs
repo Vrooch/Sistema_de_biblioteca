@@ -31,16 +31,16 @@ namespace biblioteca.view
                 }               
             }
         }
-        public List<string> OpcoesDeMenu()
+        private List<string> OpcoesDeMenu()
         {
             //Caso mais uma opcao seja adicionada lembrar de atualizar os cases
             return new List<string>
             {
-                "[1] Gerenciar Livros",
-                "[2] Gerenciar Leitores",
-                "[3] Gerenciar Empréstimos",
-                "[4] Dados",
-                "[5] Sair"
+                "[1] Gerenciar Livros.",
+                "[2] Gerenciar Leitores.",
+                "[3] Gerenciar Empréstimos.",
+                "[4] Dados.",
+                "[5] Sair."
             };
         }
 
