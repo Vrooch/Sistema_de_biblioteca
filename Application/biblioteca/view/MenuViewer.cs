@@ -1,20 +1,17 @@
 using biblioteca.data;
 using biblioteca.ui;
+using biblioteca.view.interfaces;
 
 namespace biblioteca.view
 {
-    internal class menuViewer
+    internal class MenuViewer : IMenuViewer
     {
-        public void MostrarMenu ()
+        public int MostrarMenu()
         {   
-
-            int opcao = 0;
             while (true)
             {
                 try{
-                opcao = ConsoleUI.ShowMenu(OpcoesDeMenu(), "Menu inicial");
-
-                break;
+                return ConsoleUI.ShowMenu(OpcoesDeMenu(), "Menu inicial");
                 }
                 catch (ArgumentNullException ex)
                 {
@@ -31,34 +28,7 @@ namespace biblioteca.view
                 catch(Exception ex)
                 {
                     ConsoleUI.ShowErrorMessage($"Erro inesperado: \n{ex.Message}");
-                }
-
-                
-            }
-
-            Console.WriteLine(opcao);
-
-            // Adicionar switch case + validacao de entrada (opcao)
-            switch (opcao)
-            {
-                case(1):
-                    Console.WriteLine("Gerenciar Livros ainda indisponivel");
-                    break;
-                case(2):
-                    Console.WriteLine("Gerenciar Leitores ainda indisponivel");
-                    break;
-                case(3):
-                    Console.WriteLine("Gerenciar Emprestimos ainda indisponivel");
-                    break;
-                case(4):
-                    Console.WriteLine("Dados ainda indisponivel");
-                    break;
-                case(5):
-                    return; //Finalizar applicacao
-                default: 
-                    ConsoleUI.ShowErrorMessage("Opcao inavlida, favor inserir um valor correspondente a uma opcao valida");
-                    break;
-
+                }               
             }
         }
         public List<string> OpcoesDeMenu()
@@ -72,6 +42,11 @@ namespace biblioteca.view
                 "[4] Dados",
                 "[5] Sair"
             };
+        }
+
+        public void ErrorMessage(string message)
+        {
+            ConsoleUI.ShowErrorMessage(message);
         }
     }
 }
