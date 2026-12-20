@@ -7,7 +7,7 @@ namespace biblioteca.ui
         private static string _line = new string('-', 60);
         private static int _sleepTime = 2500;
         
-        public static int ShowMenu(List<string>? menuOptions, string? title, bool clear = true)
+        public static int ShowMenu(List<string> menuOptions, string? title, bool clear = true)
         {
             if(menuOptions is null) throw new ArgumentNullException("Menu nao deve ser null");
             if(title is null) throw new ArgumentNullException("title nao deve ser null");
@@ -16,7 +16,7 @@ namespace biblioteca.ui
             else Console.WriteLine("\n\n");
 
             Console.WriteLine(title);
-            Console.WriteLine(ConsoleUI._line);
+            Console.WriteLine(_line);
 
             foreach(var option in menuOptions)
             {
@@ -29,15 +29,84 @@ namespace biblioteca.ui
 
         public static void ShowErrorMessage(string message, bool clear = true)
         {   
-            if (clear) Console.Clear();
-            else Console.WriteLine("\n\n");
+            if(message is null) message = "Erro nao identificado";
 
-            Console.WriteLine(ConsoleUI._line);
+            if (clear) Console.Clear();
+            else
+            {
+                Console.WriteLine();
+                Console.WriteLine();
+            }
+
+            Console.WriteLine(_line);
             Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine($"Erro: {message}");
             Console.ResetColor();
-            Thread.Sleep(ConsoleUI._sleepTime);
+            Thread.Sleep(_sleepTime);
 
+        }
+
+        public static void AddLine(bool clear = true)
+        {
+            if(clear) Console.Clear();
+            
+            Console.WriteLine(_line);
+        }
+
+        public static int GetInt(string message, bool clear = true, int gap = 0)
+        {
+            if(message is null) throw new ArgumentNullException("A messagem nao deve ser nula");
+
+            if(clear) Console.Clear();
+            if(gap> 0)
+            {
+                for (int i = 0; i < gap; i++)
+                {
+                    Console.WriteLine();
+                }
+            }
+
+            Console.Write(message + ": ");
+            return Convert.ToInt32(Console.ReadLine());
+        }
+
+        public static string? Getstring(string message, bool clear = true, int gap = 0)
+        {
+            if(message is null) throw new ArgumentNullException("A messagem nao deve ser nula");
+
+            if(clear) Console.Clear();
+            if(gap> 0)
+            {
+                for (int i = 0; i < gap; i++)
+                {
+                    Console.WriteLine();
+                }
+            }
+
+            Console.Write(message + ": ");
+            return Console.ReadLine();
+        }
+        public static void MostrarTexto(string message, bool clear = true, int gap = 0)
+        {
+            if(message is null) throw new ArgumentNullException("A messagem nao deve ser nula");
+
+            if(clear) Console.Clear();
+            if(gap> 0)
+            {
+                for (int i = 0; i < gap; i++)
+                {
+                    Console.WriteLine();
+                }
+            }
+
+            Console.WriteLine(message);
+        }
+        public static void EsperarUsuario()
+        {
+            Console.WriteLine();
+            Console.WriteLine(_line);
+            Console.Write("Precione qualquer tecla para continuar ");
+            Console.ReadKey();
         }
     }
 }
