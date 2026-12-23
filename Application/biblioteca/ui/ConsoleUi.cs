@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 
 namespace biblioteca.ui
 {
@@ -43,12 +44,19 @@ namespace biblioteca.ui
             Console.WriteLine($"Erro: {message}");
             Console.ResetColor();
             Thread.Sleep(_sleepTime);
-
         }
 
-        public static void AddLine(bool clear = true)
+        public static void AddLine(bool clear = true, int gap = 0)
         {
             if(clear) Console.Clear();
+
+            if(gap> 0)
+            {
+                for (int i = 0; i < gap; i++)
+                {
+                    Console.WriteLine();
+                }
+            }
             
             Console.WriteLine(_line);
         }
@@ -104,9 +112,45 @@ namespace biblioteca.ui
         public static void EsperarUsuario()
         {
             Console.WriteLine();
-            Console.WriteLine(_line);
+            Console.WriteLine();
             Console.Write("Precione qualquer tecla para continuar ");
             Console.ReadKey();
+        }
+        public static void MensagemEspecial(string mensagem, bool clear = false, int gap = 2,  ConsoleColor cor = ConsoleColor.Green)
+        {
+            if(mensagem is null) throw new ArgumentNullException("A messagem nao deve ser nula");
+
+            if(clear) Console.Clear();
+
+            if(gap> 0)
+            {
+                for (int i = 0; i < gap; i++)
+                {
+                    Console.WriteLine();
+                }
+            }
+
+            Console.WriteLine(_line);
+            Console.ForegroundColor = cor;
+            Console.WriteLine(mensagem);
+            Console.ResetColor();
+
+            Thread.Sleep(_sleepTime);
+        }
+
+        public static string? PerguntaSimOuNao(string pergunta, bool clear = false, int gap = 2 )
+        {
+            if(gap> 0)
+            {
+                for (int i = 0; i < gap; i++)
+                {
+                    Console.WriteLine();
+                }
+            }
+
+            Console.WriteLine(_line);
+            Console.Write(pergunta + " ([S] sim | [N] Nao): ");
+            return Console.ReadLine();
         }
     }
 }

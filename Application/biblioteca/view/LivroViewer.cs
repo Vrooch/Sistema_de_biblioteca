@@ -45,26 +45,27 @@ namespace biblioteca.view
         {
             ConsoleUI.ShowErrorMessage(message);
         }
-        public CriarLivroDTO CadastrarLivro()
+        public CadastrarLivroDTO CadastrarLivro()
         {
-            string? titulo = null;
-            string? autor = null;
-            string? editora = null;
-            string? categoria = null;
-
             while (true)
             {
                 try
                 {
-                    ConsoleUI.MostrarTexto("CadastrarLivro");
+                    ConsoleUI.MostrarTexto("Cadastrar Livro");
                     ConsoleUI.AddLine(clear: false);
 
-                    titulo = ConsoleUI.Getstring("Titulo do livro", clear: false);
-                    autor = ConsoleUI.Getstring("Autor do livro", clear: false);
-                    editora = ConsoleUI.Getstring("Editora do livro", clear: false);
-                    categoria = ConsoleUI.Getstring("Categoria do livro", clear: false);
+                    string? titulo = ConsoleUI.Getstring("Titulo do livro", clear: false);
+                    string? autor = ConsoleUI.Getstring("Autor do livro", clear: false);
+                    string? editora = ConsoleUI.Getstring("Editora do livro", clear: false);
+                    string? categoria = ConsoleUI.Getstring("Categoria do livro", clear: false);
 
-                    break;
+                    return new CadastrarLivroDTO
+                    {
+                        Titulo = titulo,
+                        Autor = autor,
+                        Editora = editora,
+                        Categoria = categoria
+                    };
                 }
                 catch(ArgumentNullException ex)
                 {
@@ -75,15 +76,6 @@ namespace biblioteca.view
                     ConsoleUI.ShowErrorMessage($"Erro Inesperado: \n{ex.Message}");
                 }
             }
-
-            return new CriarLivroDTO
-            {
-                Titulo = titulo,
-                Autor = autor,
-                Editora = editora,
-                Categoria = categoria
-            };
-
         }
         public int GetLivroId()
         {
@@ -92,7 +84,7 @@ namespace biblioteca.view
                 try
                 {
                     
-                    ConsoleUI.MostrarTexto("Pegar ID");
+                    ConsoleUI.MostrarTexto("Identificar livro");
                     ConsoleUI.AddLine(clear: false);
 
                     return ConsoleUI.GetInt("Livro ID");
@@ -111,19 +103,21 @@ namespace biblioteca.view
                 }
             }
         }
-        public void ShowLivro(LivroDTO livro)
+        public void ShowDadosDoLivro(LivroDTO livro)
         {
+            if(livro is null) throw new ArgumentNullException("Dados nulos, os dados do livro estao nulos!!");
+
             try
             {
                 ConsoleUI.MostrarTexto("Dados do livro");
                 ConsoleUI.AddLine(clear: false);
-                ConsoleUI.MostrarTexto($"Livro ID: {livro.LivroId?.ToString() ?? "..."}");
-                ConsoleUI.MostrarTexto($"Titulo: {livro.Titulo ?? "..."}");
-                ConsoleUI.MostrarTexto($"Autor: {livro.Autor ?? "..."}");
-                ConsoleUI.MostrarTexto($"Editora: {livro.Editora ?? "..."}");
-                ConsoleUI.MostrarTexto($"Categoria: {livro.Categoria ?? "..."}");
-                ConsoleUI.MostrarTexto($"Cadastrado em: {livro.DataCadastro?.ToShortDateString() ?? "..."}");
-                ConsoleUI.MostrarTexto($"Ativo: {livro.Ativo?.ToString()??"..."}");
+                ConsoleUI.MostrarTexto($"Livro ID: {livro.LivroId?.ToString() ?? "..."}", clear: false);
+                ConsoleUI.MostrarTexto($"Titulo: {livro.Titulo ?? "..."}", clear: false);
+                ConsoleUI.MostrarTexto($"Autor: {livro.Autor ?? "..."}", clear: false);
+                ConsoleUI.MostrarTexto($"Editora: {livro.Editora ?? "..."}", clear: false);
+                ConsoleUI.MostrarTexto($"Categoria: {livro.Categoria ?? "..."}", clear: false);
+                ConsoleUI.MostrarTexto($"Cadastrado em: {livro.DataCadastro?.ToShortDateString() ?? "..."}", clear: false);
+                ConsoleUI.MostrarTexto($"Ativo: {livro.Ativo?.ToString()??"..."}", clear: false);
             }
             catch(ArgumentNullException ex)
             {
@@ -134,26 +128,27 @@ namespace biblioteca.view
                 ConsoleUI.ShowErrorMessage($"Erro inesperado: {ex.Message}");
             }
         }
-        public LivroDTO AtulizarLivro()
+        public LivroDTO EditarLivro()
         {
-            string? titulo = null;
-            string? autor = null;
-            string? editora = null;
-            string? categoria = null;
-
             while (true)
             {
                 try
                 {
-                    ConsoleUI.MostrarTexto("Atualizar dados", clear: false, gap: 2);
+                    ConsoleUI.MostrarTexto("Editar Livro");
                     ConsoleUI.AddLine(clear: false);
 
-                    titulo = ConsoleUI.Getstring("Titulo do livro", clear: false);
-                    autor = ConsoleUI.Getstring("Autor do livro", clear: false);
-                    editora = ConsoleUI.Getstring("Editora do livro", clear: false);
-                    categoria = ConsoleUI.Getstring("Categoria do livro", clear: false);
+                    string? titulo = ConsoleUI.Getstring("Titulo do livro", clear: false);
+                    string? autor = ConsoleUI.Getstring("Autor do livro", clear: false);
+                    string? editora = ConsoleUI.Getstring("Editora do livro", clear: false);
+                    string? categoria = ConsoleUI.Getstring("Categoria do livro", clear: false);
 
-                    break;
+                    return new LivroDTO
+                    {
+                        Titulo = titulo,
+                        Autor = autor,
+                        Editora = editora,
+                        Categoria = categoria
+                    };
                 }
                 catch(ArgumentNullException ex)
                 {
@@ -164,14 +159,39 @@ namespace biblioteca.view
                     ConsoleUI.ShowErrorMessage($"Erro Inesperado: \n{ex.Message}");
                 }
             }
+        }
+        public void MensagemDeConfirmacao(string mensagem)
+        {
+            ConsoleUI.MensagemEspecial(mensagem);
+        }   
 
-            return new LivroDTO
+        public bool PerguntaSimOuNao(string pergunta)
+        {
+
+            int tentativas = 0;
+            while (true)
             {
-                Titulo = titulo,
-                Autor = autor,
-                Editora = editora,
-                Categoria = categoria
-            };
+                if(tentativas > 3) return false;
+
+                string? resposta = ConsoleUI.PerguntaSimOuNao(pergunta);
+
+
+                if(resposta is null)
+                {
+                    ConsoleUI.ShowErrorMessage("Resposta invaida", clear: false);
+                }
+                if(resposta == "S" || resposta == "s")
+                {
+                    return true;
+                }
+                if(resposta == "N" || resposta == "n")
+                {
+                    return false;
+                }
+                
+                ConsoleUI.ShowErrorMessage("Resposta invaida", clear: false);
+                tentativas++;
+            }
         }
     }
 

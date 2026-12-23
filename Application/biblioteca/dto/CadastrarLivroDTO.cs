@@ -1,6 +1,6 @@
 namespace biblioteca.dto
 {
-    internal class CriarLivroDTO
+    internal class CadastrarLivroDTO
     {
         internal string? Titulo {get; set;}
         internal string? Autor {get; set;}

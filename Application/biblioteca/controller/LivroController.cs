@@ -1,17 +1,25 @@
 using biblioteca.controller.interfaces;
 using biblioteca.dto;
+using biblioteca.exception;
+using biblioteca.service;
+using biblioteca.service.interfaces;
 using biblioteca.view;
 using biblioteca.view.interfaces;
+using bilbioteca.exception;
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 
 namespace biblioteca.controller
 {
     internal class LivroController : IController
     {
         private readonly ILivroViewer _livroViewer;
+        private readonly ILivroService _livroService;
 
         internal LivroController()
         {
             _livroViewer = new LivroViewer();
+            _livroService = new LivroService();
         }
         public void IniciarMenu()
         {
@@ -21,13 +29,12 @@ namespace biblioteca.controller
                 {
                     case(1):
                         CadastrarLivro();
-                        _livroViewer.ErrorMessage("Cadastro de livros ainda indiponivel.");
                         break;
                     case(2):
-                        _livroViewer.ErrorMessage("Edicao de livros ainda indiponivrl.");
+                        AlerarLivro();
                         break;
                     case(3):
-                        _livroViewer.ErrorMessage("Inativar livros ainda indiponivel.");
+                        InativarLivro();
                         break;
                     case(4):
                         _livroViewer.ErrorMessage("Pesquisar livros ainda indiponivel.");
@@ -42,16 +49,146 @@ namespace biblioteca.controller
         }
         public void CadastrarLivro()
         {
-            CriarLivroDTO novoLivro = _livroViewer.CadastrarLivro();
+            while (true)
+            {
+                try
+                {
+                    _livroService.CadastrarLivro(_livroViewer.CadastrarLivro());
+                    
+                    _livroViewer.MensagemDeConfirmacao("Livro cadastrado com suceso!!!");
 
-            Console.WriteLine(novoLivro.Titulo);
-            Console.WriteLine(novoLivro.Autor);
-            Console.WriteLine(novoLivro.Categoria);
-            Console.WriteLine(novoLivro.Editora);
+                    return;
+                }
+                catch(ArgumentNullException ex)
+                {
+                    _livroViewer.ErrorMessage(ex.Message);
+                }
+                catch(TooLargeException ex)
+                {
+                    _livroViewer.ErrorMessage(ex.Message);
+                }
+                catch(DbUpdateException ex)
+                {
+                    _livroViewer.ErrorMessage($"Falha ao persistir os dados no banco.\n{ex.Message}");
+                }
+                catch(SqlException ex)
+                {
+                    _livroViewer.ErrorMessage($"Erros originados no SQL Server, como problemas de conexão, violação de restrições ou timeout.\n{ex.Message}");
+                }
+                catch(InvalidOperationException ex)
+                {
+                    _livroViewer.ErrorMessage($"Operação inválida no contexto do EF Core ou na configuração do modelo.\n{ex.Message}");
+                }
+            }
+        }
+        public void InativarLivro()
+        {
+            while (true)
+            {
+                try
+                {
+                    // Pegar o id do livro que ira ser modificado
+                    LivroDTO DadosLivro = _livroService.PegarDadosDoLivroPorId(_livroViewer.GetLivroId());
 
-            Console.ReadKey();
+                    // Mostrar via viewer;
+                    _livroViewer.ShowDadosDoLivro(DadosLivro);
 
-            //dicionar parte do service ...
+                    // Pegar confirmacao com o usuario
+                    if(_livroViewer.PerguntaSimOuNao("Seguir com a inativacao"))
+                    {
+                        // Inativar Livro
+                        _livroService.InativarLivro(DadosLivro.LivroId??0);
+
+                        // Mensagem de confirmacao.
+                        _livroViewer.MensagemDeConfirmacao("Livro inativado com suceso!!!");
+                    }
+                    return;
+                }
+                catch(IdException ex)
+                {
+                    _livroViewer.ErrorMessage(ex.Message);
+                }
+                    catch(ArgumentNullException ex)
+                {
+                    _livroViewer.ErrorMessage(ex.Message);
+                }
+                catch(TooLargeException ex)
+                {
+                    _livroViewer.ErrorMessage(ex.Message);
+                }
+                catch(DbUpdateException ex)
+                {
+                    _livroViewer.ErrorMessage($"Falha ao persistir os dados no banco.\n{ex.Message}");
+                }
+                catch(SqlException ex)
+                {
+                    _livroViewer.ErrorMessage($"Erros originados no SQL Server, como problemas de conexão, violação de restrições ou timeout.\n{ex.Message}");
+                }
+                catch(InvalidOperationException ex)
+                {
+                    _livroViewer.ErrorMessage($"Operação inválida no contexto do EF Core ou na configuração do modelo.\n{ex.Message}");
+                }
+                catch (Exception ex)
+                {
+                    _livroViewer.ErrorMessage($"Erro inesperado.\n{ex.Message}");
+                }
+            }
+        }
+        public void AlerarLivro()
+        {
+            while (true)
+            {
+                try
+                {
+                    // Pegar o id do livro que ira ser midificado
+                    LivroDTO dadosOriginalLivro = _livroService.PegarDadosDoLivroPorId(_livroViewer.GetLivroId());
+
+                    // Mostrar via viewer;
+                    _livroViewer.ShowDadosDoLivro(dadosOriginalLivro);
+
+                    // Pegar confirmacao com o usuario
+                    if(_livroViewer.PerguntaSimOuNao("Seguir com a alteracao"))
+                    {
+                        // Pegar novos dados;
+                        LivroDTO dadosNovosLivro = _livroViewer.EditarLivro();
+                        
+                        // Alterar dados;
+                        _livroService.AlterarDadosLivro(dadosNovosLivro, dadosOriginalLivro);
+
+                        // Mensagem de confirmacao.
+                        _livroViewer.MensagemDeConfirmacao("Livro alterado com suceso!!!");
+                    }
+                    return;
+                }
+                catch(IdException ex)
+                {
+                    _livroViewer.ErrorMessage(ex.Message);
+                }
+                    catch(ArgumentNullException ex)
+                {
+                    _livroViewer.ErrorMessage(ex.Message);
+                }
+                catch(TooLargeException ex)
+                {
+                    _livroViewer.ErrorMessage(ex.Message);
+                }
+                catch(DbUpdateException ex)
+                {
+                    _livroViewer.ErrorMessage($"Falha ao persistir os dados no banco.\n{ex.Message}");
+                }
+                catch(SqlException ex)
+                {
+                    _livroViewer.ErrorMessage($"Erros originados no SQL Server, como problemas de conexão, violação de restrições ou timeout.\n{ex.Message}");
+                }
+                catch(InvalidOperationException ex)
+                {
+                    _livroViewer.ErrorMessage($"Operação inválida no contexto do EF Core ou na configuração do modelo.\n{ex.Message}");
+                }
+                catch (Exception ex)
+                {
+                    _livroViewer.ErrorMessage($"Erro inesperado.\n{ex.Message}");
+                }
+            }
         }
     }
 }
