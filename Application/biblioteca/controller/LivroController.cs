@@ -25,34 +25,60 @@ namespace biblioteca.controller
         {
             while (true)
             {
-                switch (_livroViewer.MostrarMenu())
+                try
                 {
-                    case(1):
-                        CadastrarLivro();
-                        break;
-                    case(2):
-                        AlerarLivro();
-                        break;
-                    case(3):
-                        InativarLivro();
-                        break;
-                    case(4):
-                        _livroViewer.ErrorMessage("Pesquisar livros ainda indiponivel.");
-                        break;
-                    case(5):
-                        return;
-                    default:
-                        _livroViewer.ErrorMessage("Opcao inavlida, favor inserir um valor correspondente a uma opcao valida.");
-                        break;
+                    switch (_livroViewer.MostrarMenu())
+                    {
+                        case(1):
+                            CadastrarLivro();
+                            break;
+                        case(2):
+                            AlerarLivro();
+                            break;
+                        case(3):
+                            InativarLivro();
+                            break;
+                        case(4):
+                            _livroViewer.ErrorMessage("Pesquisar livros ainda indiponivel.");
+                            break;
+                        case(5):
+                            return;
+                        default:
+                            _livroViewer.ErrorMessage("Opcao inavlida, favor inserir um valor correspondente a uma opcao valida.");
+                            break;
+                    }   
                 }
+                catch (ArgumentNullException ex)
+                {
+                    _livroViewer.ErrorMessage(ex.Message);
+                }
+                catch(FormatException ex)
+                {
+                    _livroViewer.ErrorMessage("Formato invalido. Favor insira um numero  inteiro.");
+                }
+                catch(OverflowException ex)
+                {
+                    _livroViewer.ErrorMessage("Numero muito grande. Favor insira um numero inteiro valido.");
+                }
+                catch(Exception ex)
+                {
+                    _livroViewer.ErrorMessage($"Erro inesperado: \n{ex.Message}");
+                }    
             }
         }
         public void CadastrarLivro()
         {
+            int tentativas = 0;
             while (true)
             {
                 try
                 {
+                    if(tentativas > 2)
+                    {
+                        _livroViewer.ErrorMessage("Maximo de tentativas atingido...");
+                        return;
+                    }
+
                     _livroService.CadastrarLivro(_livroViewer.CadastrarLivro());
                     
                     _livroViewer.MensagemDeConfirmacao("Livro cadastrado com suceso!!!");
@@ -79,12 +105,25 @@ namespace biblioteca.controller
                 {
                     _livroViewer.ErrorMessage($"Operação inválida no contexto do EF Core ou na configuração do modelo.\n{ex.Message}");
                 }
+                catch (Exception ex)
+                {
+                    _livroViewer.ErrorMessage($"Erro Inesperado: \n{ex.Message}");
+                }
+
+                tentativas++;
             }
         }
         public void InativarLivro()
         {
+            int tentativas = 0;
+
             while (true)
             {
+                if(tentativas > 2)
+                {
+                        _livroViewer.ErrorMessage("Maximo de tentativas atingido...");
+                        return;
+                }
                 try
                 {
                     // Pegar o id do livro que ira ser modificado
@@ -108,9 +147,17 @@ namespace biblioteca.controller
                 {
                     _livroViewer.ErrorMessage(ex.Message);
                 }
-                    catch(ArgumentNullException ex)
+                catch(ArgumentNullException ex)
                 {
                     _livroViewer.ErrorMessage(ex.Message);
+                }
+                catch(FormatException)
+                {
+                    _livroViewer.ErrorMessage("O Id deve ser um numero inteiro valido");
+                }
+                catch (OverflowException)
+                {
+                    _livroViewer.ErrorMessage("Numero muito grande. Favor insira um numero inteiro valido.");
                 }
                 catch(TooLargeException ex)
                 {
@@ -132,12 +179,22 @@ namespace biblioteca.controller
                 {
                     _livroViewer.ErrorMessage($"Erro inesperado.\n{ex.Message}");
                 }
+
+                tentativas++;
             }
         }
         public void AlerarLivro()
         {
+            int tentativas = 0;
+
             while (true)
             {
+                if(tentativas > 2)
+                {
+                        _livroViewer.ErrorMessage("Maximo de tentativas atingido...");
+                        return;
+                }
+
                 try
                 {
                     // Pegar o id do livro que ira ser midificado
@@ -164,9 +221,17 @@ namespace biblioteca.controller
                 {
                     _livroViewer.ErrorMessage(ex.Message);
                 }
-                    catch(ArgumentNullException ex)
+                catch(ArgumentNullException ex)
                 {
                     _livroViewer.ErrorMessage(ex.Message);
+                }
+                catch(FormatException)
+                {
+                    _livroViewer.ErrorMessage("O Id deve ser um numero inteiro valido");
+                }
+                catch (OverflowException)
+                {
+                    _livroViewer.ErrorMessage("Numero muito grande. Favor insira um numero inteiro valido.");
                 }
                 catch(TooLargeException ex)
                 {
@@ -188,6 +253,8 @@ namespace biblioteca.controller
                 {
                     _livroViewer.ErrorMessage($"Erro inesperado.\n{ex.Message}");
                 }
+
+                tentativas++;
             }
         }
     }
