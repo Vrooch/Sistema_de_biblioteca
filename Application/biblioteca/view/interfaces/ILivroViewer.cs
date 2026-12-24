@@ -6,11 +6,12 @@ namespace biblioteca.view.interfaces
     {
         public int MostrarMenu();
         public void ErrorMessage(string message);
-        public CadastrarLivroDTO CadastrarLivro();
+        public LivroDTO PegarDadosLivro(string text);
         public int GetLivroId();
         public void ShowDadosDoLivro(LivroDTO livro);
-        public LivroDTO EditarLivro();
         public void MensagemDeConfirmacao(string mensagem);
         public bool PerguntaSimOuNao(string pergunta);
+        public void MostrarDados(List<LivroDTO> livros);
+
     }
 }

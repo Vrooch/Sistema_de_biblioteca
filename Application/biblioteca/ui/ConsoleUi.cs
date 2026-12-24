@@ -60,6 +60,16 @@ namespace biblioteca.ui
             
             Console.WriteLine(_line);
         }
+        public static void AddGap(int gap = 1)
+        {
+            if (gap > 0)
+            {
+                for(int i = 0; i < gap; i++)
+                {
+                    Console.WriteLine();
+                }
+            }
+        }
 
         public static int GetInt(string message, bool clear = true, int gap = 0)
         {
@@ -137,8 +147,7 @@ namespace biblioteca.ui
 
             Thread.Sleep(_sleepTime);
         }
-
-        public static string? PerguntaSimOuNao(string pergunta, bool clear = false, int gap = 2 )
+        public static string? Pergunta(string pergunta, int gap = 2 )
         {
             if(gap> 0)
             {
@@ -149,7 +158,7 @@ namespace biblioteca.ui
             }
 
             Console.WriteLine(_line);
-            Console.Write(pergunta + " ([S] sim | [N] Nao): ");
+            Console.Write(pergunta);
             return Console.ReadLine();
         }
     }

@@ -33,13 +33,13 @@ namespace biblioteca.controller
                             CadastrarLivro();
                             break;
                         case(2):
-                            AlerarLivro();
+                            AlterarLivro();
                             break;
                         case(3):
                             InativarLivro();
                             break;
                         case(4):
-                            _livroViewer.ErrorMessage("Pesquisar livros ainda indiponivel.");
+                            PesquisarLivro();
                             break;
                         case(5):
                             return;
@@ -79,7 +79,7 @@ namespace biblioteca.controller
                         return;
                     }
 
-                    _livroService.CadastrarLivro(_livroViewer.CadastrarLivro());
+                    _livroService.CadastrarLivro(_livroViewer.PegarDadosLivro("Cadastrar Livro"));
                     
                     _livroViewer.MensagemDeConfirmacao("Livro cadastrado com suceso!!!");
 
@@ -121,8 +121,8 @@ namespace biblioteca.controller
             {
                 if(tentativas > 2)
                 {
-                        _livroViewer.ErrorMessage("Maximo de tentativas atingido...");
-                        return;
+                    _livroViewer.ErrorMessage("Maximo de tentativas atingido...");
+                    return;
                 }
                 try
                 {
@@ -133,7 +133,7 @@ namespace biblioteca.controller
                     _livroViewer.ShowDadosDoLivro(DadosLivro);
 
                     // Pegar confirmacao com o usuario
-                    if(_livroViewer.PerguntaSimOuNao("Seguir com a inativacao"))
+                    if(_livroViewer.PerguntaSimOuNao("Seguir com a inativacao ([S] sim | [N] Nao): "))
                     {
                         // Inativar Livro
                         _livroService.InativarLivro(DadosLivro.LivroId??0);
@@ -183,7 +183,7 @@ namespace biblioteca.controller
                 tentativas++;
             }
         }
-        public void AlerarLivro()
+        public void AlterarLivro()
         {
             int tentativas = 0;
 
@@ -191,8 +191,8 @@ namespace biblioteca.controller
             {
                 if(tentativas > 2)
                 {
-                        _livroViewer.ErrorMessage("Maximo de tentativas atingido...");
-                        return;
+                    _livroViewer.ErrorMessage("Maximo de tentativas atingido...");
+                    return;
                 }
 
                 try
@@ -204,10 +204,10 @@ namespace biblioteca.controller
                     _livroViewer.ShowDadosDoLivro(dadosOriginalLivro);
 
                     // Pegar confirmacao com o usuario
-                    if(_livroViewer.PerguntaSimOuNao("Seguir com a alteracao"))
+                    if(_livroViewer.PerguntaSimOuNao("Seguir com a alteracao ([S] sim | [N] Nao): "))
                     {
                         // Pegar novos dados;
-                        LivroDTO dadosNovosLivro = _livroViewer.EditarLivro();
+                        LivroDTO dadosNovosLivro = _livroViewer.PegarDadosLivro("Editar Livro");
                         
                         // Alterar dados;
                         _livroService.AlterarDadosLivro(dadosNovosLivro, dadosOriginalLivro);
@@ -216,6 +216,72 @@ namespace biblioteca.controller
                         _livroViewer.MensagemDeConfirmacao("Livro alterado com suceso!!!");
                     }
                     return;
+                }
+                catch(IdException ex)
+                {
+                    _livroViewer.ErrorMessage(ex.Message);
+                }
+                catch(ArgumentNullException ex)
+                {
+                    _livroViewer.ErrorMessage(ex.Message);
+                }
+                catch(FormatException)
+                {
+                    _livroViewer.ErrorMessage("O Id deve ser um numero inteiro valido");
+                }
+                catch (OverflowException)
+                {
+                    _livroViewer.ErrorMessage("Numero muito grande. Favor insira um numero inteiro valido.");
+                }
+                catch(TooLargeException ex)
+                {
+                    _livroViewer.ErrorMessage(ex.Message);
+                }
+                catch(DbUpdateException ex)
+                {
+                    _livroViewer.ErrorMessage($"Falha ao persistir os dados no banco.\n{ex.Message}");
+                }
+                catch(SqlException ex)
+                {
+                    _livroViewer.ErrorMessage($"Erros originados no SQL Server, como problemas de conexão, violação de restrições ou timeout.\n{ex.Message}");
+                }
+                catch(InvalidOperationException ex)
+                {
+                    _livroViewer.ErrorMessage($"Operação inválida no contexto do EF Core ou na configuração do modelo.\n{ex.Message}");
+                }
+                catch (Exception ex)
+                {
+                    _livroViewer.ErrorMessage($"Erro inesperado.\n{ex.Message}");
+                }
+
+                tentativas++;
+            }
+        }
+        public void PesquisarLivro()
+        {
+            int tentativas = 0;
+
+            while (true)
+            {
+                if(tentativas > 2)
+                {
+                    _livroViewer.ErrorMessage("Maximo de tentativas atingido...");
+                    return;
+                }
+
+                try
+                {
+                    // Pegar os dados do livro
+                    LivroDTO dadosPesquisa = _livroViewer.PegarDadosLivro("Pesquisar livros");
+
+                    // Filtrar banco de dados combase nos campos nao nulos.
+                    List<LivroDTO> resultadoPesquisa = _livroService.FiltrarLivros(dadosPesquisa);
+
+                    // Mostrar na tela paginado 10 em 10 (tecla S para sair)
+                    _livroViewer.MostrarDados(resultadoPesquisa);
+
+                    return;
+
                 }
                 catch(IdException ex)
                 {
