@@ -1,3 +1,4 @@
+using biblioteca.controller.interfaces;
 using biblioteca.view;
 using biblioteca.view.interfaces;
 
@@ -7,39 +8,39 @@ namespace biblioteca.controller
     {
         //Definido que o ciclo de vida das intancias dos controllers devem se limitar ao case
 
-        internal readonly IMenuViewer menuViewer;
+        private readonly IMenuViewer _menuViewer;
 
         internal MenuController()
         {
-            menuViewer = new MenuViewer();
+            _menuViewer = new MenuViewer();
         }   
 
         public void IniciarMenu()
         {
             while (true)
             {
-                switch (menuViewer.MostrarMenu())
+                switch (_menuViewer.MostrarMenu())
                 {
                     case(1):
-                        menuViewer.ErrorMessage("Gerenciar Livros ainda indisponivel");
-                        Thread.Sleep(1500);
+                        IController livroController = new LivroController();
+                        livroController.IniciarMenu();
                         break;
                     case(2):
-                        menuViewer.ErrorMessage("Gerenciar Leitores ainda indisponivel");
+                        _menuViewer.ErrorMessage("Gerenciar Leitores ainda indisponivel");
                         Thread.Sleep(1500);
                         break;
                     case(3):
-                        menuViewer.ErrorMessage("Gerenciar Emprestimos ainda indisponivel");
+                        _menuViewer.ErrorMessage("Gerenciar Emprestimos ainda indisponivel");
                         Thread.Sleep(1500);
                         break;
                     case(4):
-                        menuViewer.ErrorMessage("Dados ainda indisponivel");
+                        _menuViewer.ErrorMessage("Dados ainda indisponivel");
                         Thread.Sleep(1500);
                         break;
                     case(5):
                         return; //Finalizar applicacao
                     default:
-                        menuViewer.ErrorMessage("Opcao inavlida, favor inserir um valor correspondente a uma opcao valida");
+                        _menuViewer.ErrorMessage("Opcao inavlida, favor inserir um valor correspondente a uma opcao valida");
                         break;
 
                 }

@@ -6,12 +6,22 @@ namespace biblioteca.view
 {
     internal class MenuViewer : IMenuViewer
     {
+        //Lmebrar de atualizar o Switch case caso acressente novas opcoes.
+        private readonly List<string> _opcoesDeMenu = new List<string>
+        {
+            "[1] Gerenciar Livros.",
+            "[2] Gerenciar Leitores.",
+            "[3] Gerenciar Empréstimos.",
+            "[4] Dados.",
+            "[5] Sair."
+        };
         public int MostrarMenu()
         {   
             while (true)
             {
-                try{
-                return ConsoleUI.ShowMenu(OpcoesDeMenu(), "Menu inicial");
+                try
+                {
+                    return ConsoleUI.ShowMenu(_opcoesDeMenu, "Menu inicial");
                 }
                 catch (ArgumentNullException ex)
                 {
@@ -30,20 +40,7 @@ namespace biblioteca.view
                     ConsoleUI.ShowErrorMessage($"Erro inesperado: \n{ex.Message}");
                 }               
             }
-        }
-        public List<string> OpcoesDeMenu()
-        {
-            //Caso mais uma opcao seja adicionada lembrar de atualizar os cases
-            return new List<string>
-            {
-                "[1] Gerenciar Livros",
-                "[2] Gerenciar Leitores",
-                "[3] Gerenciar Empréstimos",
-                "[4] Dados",
-                "[5] Sair"
-            };
-        }
-
+        }  
         public void ErrorMessage(string message)
         {
             ConsoleUI.ShowErrorMessage(message);
