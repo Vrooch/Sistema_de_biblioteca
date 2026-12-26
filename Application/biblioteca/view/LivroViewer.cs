@@ -24,16 +24,16 @@ namespace biblioteca.view
         {
             ConsoleUI.ShowErrorMessage(message);
         }
-        public LivroDTO PegarDadosLivro(string text)
+        public LivroDTO PegarDadosLivro(string texto)
         {
 
-            ConsoleUI.MostrarTexto(text);
+            ConsoleUI.MostrarTexto(texto);
             ConsoleUI.AddLine(clear: false);
 
-            string? titulo = ConsoleUI.Getstring("Titulo do livro", clear: false);
-            string? autor = ConsoleUI.Getstring("Autor do livro", clear: false);
-            string? editora = ConsoleUI.Getstring("Editora do livro", clear: false);
-            string? categoria = ConsoleUI.Getstring("Categoria do livro", clear: false);
+            string? titulo = ConsoleUI.GetString("Titulo do livro", clear: false);
+            string? autor = ConsoleUI.GetString("Autor do livro", clear: false);
+            string? editora = ConsoleUI.GetString("Editora do livro", clear: false);
+            string? categoria = ConsoleUI.GetString("Categoria do livro", clear: false);
 
             return new LivroDTO
             {

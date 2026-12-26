@@ -88,7 +88,7 @@ namespace biblioteca.ui
             return Convert.ToInt32(Console.ReadLine());
         }
 
-        public static string? Getstring(string message, bool clear = true, int gap = 0)
+        public static string? GetString(string message, bool clear = true, int gap = 0)
         {
             if(message is null) throw new ArgumentNullException("A messagem nao deve ser nula");
 
